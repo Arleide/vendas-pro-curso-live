@@ -18,5 +18,4 @@ public class FormaPagamento {
     private String nome;
 
 
-
 }
