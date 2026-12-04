@@ -3,11 +3,12 @@ package com.techdevbrazil.vendaspro.controller;
 import com.techdevbrazil.vendaspro.entity.Produto;
 import com.techdevbrazil.vendaspro.service.ProdutoService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,8 +22,14 @@ public class ProdutoController {
 
 
     @GetMapping
-    public ResponseEntity<List<Produto>> listar(){
+    public ResponseEntity<List<Produto>> listar() {
         return ResponseEntity.ok(produtoService.listar());
+    }
+
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public ResponseEntity<Produto> salvar(@Validated @RequestBody Produto produto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(produtoService.salvar(produto));
     }
 
 }
